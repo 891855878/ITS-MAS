@@ -12,7 +12,6 @@
 | **知识库后端 (Knowledge)** | `backend/knowledge/` | FastAPI, ChromaDB, LangChain, Sentence-Transformers |
 | **Agent 对话前端** | `front/agent_web_ui/` | Vue 3, Vite |
 | **知识平台管理前端** | `front/knowlege_platform_ui/` | Vue 3, Vue Router, Element Plus |
-| **OpenAI SDK 教程** | `backend/openai_agents_sdk_tutorial/` | Jupyter Notebook |
 
 ---
 
