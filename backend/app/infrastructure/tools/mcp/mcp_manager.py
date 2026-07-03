@@ -1,0 +1,29 @@
+
+from backend.app.infrastructure.logging.logger import logger
+from backend.app.infrastructure.tools.mcp.mcp_service import (
+    search_common_mcp,
+    baidu_map_mcp,
+)
+
+async def mcp_connect():
+    # 建立MCP连接
+    try:
+        await baidu_map_mcp.connect()
+    except Exception as e:
+        logger.error(f"百度地图MCP连接失败: {str(e)}")
+    try:
+        await search_common_mcp.connect()
+    except Exception as e:
+        logger.error(f"搜索MCP连接失败: {str(e)}")
+
+
+async def mcp_cleanup():
+    # 清理MCP连接
+    try:
+        await baidu_map_mcp.cleanup()
+    except Exception as e:
+        logger.warning(f"百度地图MCP清理时出现非致命错误: {e}")
+    try:
+        await search_common_mcp.cleanup()
+    except Exception as e:
+        logger.warning(f"搜索MCP清理时出现非致命错误: {e}")
